@@ -10,6 +10,70 @@ PivotGrid and DataGrid are versioned independently, so entries name the
 component they belong to. Entries before August 2026 predate DataGrid and are
 PivotGrid releases.
 
+## DataGrid v1.10.23 — November 30, 2026
+
+`@kanunilabs/datagrid-core@1.10.23` · `@kanunilabs/datagrid@1.9.23` · `@kanunilabs/datagrid-react@1.8.23` · `@kanunilabs/datagrid-enterprise@1.10.23` · `@kanunilabs/datagrid-react-enterprise@1.9.23`
+
+_`roundBinary` in a column's `numberFormat` rounds on the stored binary value, as `toFixed` does, on screen, in the summaries, the selection statistics and Excel, with the same rules as PivotGrid's._
+
+### Before you upgrade
+
+- `roundBinary` is new and does nothing unless set; without it every screen and file is unchanged.
+- With the flag, the column's sum, average, min and max (footer, group rows, export totals) are written in the column's `numberFormat`, where before they ignored it. A flagged column without `excelFormat` gets its Excel number format from `decimals` (`#,##0.0`, `0.0` with `thousands: false`, `#,##0` with `decimals: 0`, `General` without `decimals`).
+- With your own `valueFormatter`, the text stays yours: give it the same rounding and set `decimals` to the digits it shows; `roundBinary` still rounds the Excel number and the selection statistics. An `excelFormat` should show as many decimals as `decimals`, or Excel rounds a second time.
+
+### Added
+
+- `roundBinary` on a column's `numberFormat` (`numberFormat: { locale: 'tr-TR', decimals: 1, roundBinary: true }`): 3227614.15 (stored 3227614.1499…) reads 3.227.614,1 where `Intl` alone writes 3.227.614,2. It applies to the cells of both renderers, the copy, the header filter list, find, the card view, CSV and PDF text, the summaries and the selection statistics. Both Excel writers, the regular one and the streamed one (`stream: true`), write the rounded value as a number for data, group and total cells, so Excel shows the grid's digits. The rounding rule is the one PivotGrid uses.
+
+## PivotGrid v1.11.22 — November 29, 2026
+
+`@kanunilabs/pivotgrid-core@1.11.22` · `@kanunilabs/pivotgrid@1.6.22` · `@kanunilabs/pivotgrid-react@1.8.22` · `@kanunilabs/pivotgrid-enterprise@1.7.22` · `@kanunilabs/pivotgrid-react-enterprise@1.8.22`
+
+_`roundBinary` in a number format rounds on the stored binary value, as `toFixed` does, on screen and in Excel; a unit format now carries its unit into the Excel file._
+
+### Before you upgrade
+
+- `roundBinary` is new and does nothing unless set.
+- A field with `style: 'unit'` (for example `{ style: 'unit', unit: 'day' }`) now carries its unit into the Excel number format of the pivot, list and summary-table files and the streamed pivot file (`#,##0.0" days"`). The values are the same numbers as before; before, the list file showed `12.30` and the pivot file `12.3` without the unit. The streamed list file for large data is unchanged without `roundBinary`.
+
+### Added
+
+- `roundBinary` on a field's number format (`format: { maximumFractionDigits: 1, roundBinary: true }`): the value is rounded on its stored binary value, as `toFixed` rounds, with an exact half away from zero, so 3227614.15 (stored 3227614.1499…) shows 3227614.1 at one decimal where `Intl` alone shows 3227614.2. It applies to data cells, totals, grouped number headers, the header filter list, the footer's selection statistics, chart labels, CSV, PDF and print. Every Excel writer, including the streamed files for large data, writes the rounded value as a number under the same number format, so Excel shows what the screen shows. It works with `precision`.
+
+### Fixed
+
+- A `style: 'unit'` format lost its unit in the Excel export and the list file showed two decimals regardless of the format.
+
+## DataGrid v1.10.22 — November 28, 2026
+
+`@kanunilabs/datagrid-core@1.10.22` · `@kanunilabs/datagrid@1.9.22` · `@kanunilabs/datagrid-react@1.8.22` · `@kanunilabs/datagrid-enterprise@1.10.22` · `@kanunilabs/datagrid-react-enterprise@1.9.22`
+
+_The streamed Excel export (`stream: true`) writes `headerBlock` and `footerBlock`, with the frozen pane and the filter on the table's own header row._
+
+### Before you upgrade
+
+- Streamed Excel exports that pass `headerBlock` or `footerBlock` now get those rows; before, the streamed file dropped them and started the table on row 1. The frozen pane and the autofilter move down to the table's header row. Exports without a band are byte for byte the same as before.
+- `customizeCell` is still not called on the streamed path; per-cell styling needs the regular (non-streamed) export.
+
+### Added
+
+- `headerBlock` and `footerBlock` in the streamed Excel export, with the same rules as the regular export: a `Date` is the local day and time under `yyyy-mm-dd hh:mm` unless the row's `style.numFmt` says otherwise, a band cell never takes its column's number format, numbers and dates widen their column while text does not, and merges, row heights, fonts, fills, borders and alignment are written. On a split export (`maxRowsPerSheet`) the header band goes on the first sheet and counts toward its rows; the footer follows the last data row.
+
+## PivotGrid v1.11.21 — November 28, 2026
+
+`@kanunilabs/pivotgrid-core@1.11.21` · `@kanunilabs/pivotgrid@1.6.21` · `@kanunilabs/pivotgrid-react@1.8.21` · `@kanunilabs/pivotgrid-enterprise@1.7.21` · `@kanunilabs/pivotgrid-react-enterprise@1.8.21`
+
+_Documentation comments in the source and the stylesheet were reworded; no behaviour change._
+
+### Before you upgrade
+
+- Nothing to change: this release only rewords comments in the code and the stylesheet.
+
+### Changed
+
+- Reworded documentation comments in the type definitions and the stylesheet.
+
 ## PivotGrid v1.11.20 — November 27, 2026
 
 `@kanunilabs/pivotgrid-core@1.11.20` · `@kanunilabs/pivotgrid@1.6.20` · `@kanunilabs/pivotgrid-react@1.8.20` · `@kanunilabs/pivotgrid-enterprise@1.7.20` · `@kanunilabs/pivotgrid-react-enterprise@1.8.20`
