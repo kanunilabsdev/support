@@ -10,6 +10,124 @@ PivotGrid and DataGrid are versioned independently, so entries name the
 component they belong to. Entries before August 2026 predate DataGrid and are
 PivotGrid releases.
 
+## DataGrid v1.10.26 — December 2, 2026
+
+`@kanunilabs/datagrid-core@1.10.26` · `@kanunilabs/datagrid@1.9.26` · `@kanunilabs/datagrid-react@1.8.26` · `@kanunilabs/datagrid-enterprise@1.10.26` · `@kanunilabs/datagrid-react-enterprise@1.9.26`
+
+_The plain JavaScript grids now have everything the React grids have: lookup editors, document-form editing, the editing keys, the key hook, card options, number editing in the locale and the repeated print header._
+
+### Before you upgrade
+
+- Plain JavaScript card view with a check-box column (`selection.checkboxColumn`): pressing a card now only focuses it; a card is selected with its own check box, and the bar above the cards has Select all and the selected count. Before, a press on the card toggled the row. Without a check-box column a press still selects, as before. React has worked this way since 1.10.14.
+- Plain JavaScript `numberFormat` columns are now edited in a text box in the column's locale, not the browser's `type="number"` box. The arrow keys change the value only when the format has `step` (otherwise they move the caret). Letters can be typed and the value is refused on commit with the locale message, unless `restrictInput: true` refuses them while typing. A column `valueParser` now receives the typed locale text (`"1.234,5"`), not a number. `controller.getEditSession().value` is that text while the editor is open. Give `numberFormat.locale`: `createGrid` uses its `locale` for texts only, so a format without one reads English numbers. Row and form fields follow the same rules.
+- Plain JavaScript `onRowLeaving`: an open cell is now committed before the check is asked, so `from.row` holds what was typed. In cell mode that commit saves the value (`onSave` runs) even if the check then refuses the move. When the cell refuses its own value, `onRowLeaving` is not called, focus stays and `rowLeaveRefused` is emitted. `onFocusedRowChanged` now receives the whole event (`previousRowKey`, `reason`). React has worked this way since 1.10.13.
+- Plain JavaScript `printLayout`: `repeatHeader` is new and on by default, so printing now goes through a temporary `<table>` copy of the grid (the header repeats on every page) and the live grid is hidden while printing. Custom print CSS aimed at the live grid's rows may need adjusting; `printLayout: { repeatHeader: false }` prints the grid itself as before.
+- Plain JavaScript lookup editor: the list no longer opens when the box gets focus or a click. It opens on typing, the ▾ button (`dropButton`), F4 or Alt+Down, or at once with `lookup.openOnEdit`. React has worked this way since 1.10.13.
+- Plain JavaScript lookup editor: Esc on an open list now also drops what was typed (a later Tab or click writes nothing), and a click outside the grid commits the cell (in `cell` mode it is saved) without moving focus back to the grid. F1-F12 and Ctrl shortcuts the box does not use now reach the page.
+- Plain JavaScript lookup columns: a `linkedColumns` pick now writes the code, the name and the id in one step (one undo step, one save), as `lookup.map` does; before only the cell's own value was written. A function `items` list that answers with an empty array opens the combo box with "No match" instead of a plain text box, and a list that is still loading opens the combo box saying so (typing is kept and checked when it arrives) instead of a disabled "…" box.
+- Plain JavaScript `lookup.multiple` columns now open the check-box editor (Space or a click ticks, Enter keeps, Esc drops; `disabled` reasons, `onDisabledItem`); typing a letter on such a cell opens it on its value.
+- `buildLookupEditor` (exported by `@kanunilabs/datagrid-enterprise`) now returns a `display: contents` host holding the box, its buttons and a screen-reader status; the box is `host.querySelector('input')`. New: `createLookupBox`, the plain JavaScript `LookupBox`.
+- Plain JavaScript editing: Shift+F2 and Ctrl+F2 no longer open the editor (as React). New options, off by default: `editing.editKeys` and the grid's `rowClassName` (both packages), `editing.onReady` and `editing.commitOn: 'row'` (`createEnterpriseGrid`; the free `createGrid` ignores them, as React's free `DataGrid` has neither); `SaveRejected` is exported by both plain JavaScript packages.
+- Plain JavaScript grids now leave alone a key the page already prevented (`defaultPrevented`, e.g. a `window` listener ran first) and Alt shortcuts other than AltGr typing — Alt+PageDown no longer scrolls the grid — as React. The in-cell text and date editors also leave such keys alone.
+- New in both plain JavaScript packages: the grid's `onKeyDown(event, ctx)` hook (every key first; return 'handled' and the grid does nothing with it) and the card options `cardView.onCardPress`, `renderCard`, `height` and `edit: 'popup'`. Pressing a card now makes its row the focused one, and a card shows the row's pending (unsaved) values.
+- Plain JavaScript Enterprise: with `editing.insertKey` on, Insert on a focused cell is now always prevented — also when no row can be added — and no longer stopped, so page listeners see it arrive prevented (React P-7.5). `insertKey` also takes 'above' and 'below'.
+- Plain JavaScript Enterprise, new options, off or unchanged by default: `editing.appendOnTab`, `deleteKey`, `fillKeys`, `rangePaste`, `batchBar`, `history`. With `commitOn: 'row'`, Escape on a blank new row now drops it (it was kept until the user left it).
+- Plain JavaScript Enterprise `renderEditor`: `ctx.commit()` now answers true or false and takes `{ move: 'down' | 'next' | 'previous' }`; new `ctx.api.setRowValues`, `ctx.commitOnBlur` and `ctx.suspendBlurCommit`.
+- Plain JavaScript Enterprise `renderEditor`: the editor now sits in React's box — Escape cancels, Enter commits and moves down (Shift+Enter stays; a text area, button, link or open list keeps its Enter), Tab past the editor's last focus stop commits and moves on, and the grid no longer acts on keys pressed inside the editor. An editor that already handled these keys itself keeps working: its own handler runs first, and once it has committed or cancelled (`ctx.commit()`, `ctx.cancel()`) the box does nothing more; call `event.preventDefault()` to keep any other key. New ctx fields: `rawValue`, `rowKey`, `invalid`, `errorId`, `ariaLabel`; a hidden `role="alert"` element carries the error.
+- Both renderers: the popup edit form now leaves alone a key the grid's `onKeyDown` hook answered with 'handled' (Escape no longer closes it, Ctrl+Enter no longer saves it) — as every other editor of the grid. React Enterprise `renderEditor`: an editor that commits on its own Enter or Tab without `preventDefault()` no longer has the grid commit and move a second time (focus moved two rows or two cells).
+- Plain JavaScript grids: the `onKeyDown` hook also hears keys pressed in the grid's own popups (the popup edit form, a card's popup, the header filter, the date calendar, the lookup lists, the filter builder, the grid's dialogs), as React. An AltGr character (Ctrl+Alt on Windows) on a focused cell now opens its editor with that character; `renderCard` may return `null` (an empty card); `rowStatus.icons` also shows the status glyph on cards.
+- The plain JavaScript and React bundles are smaller: the non-English dictionaries are stored packed and decoded once on first use; texts and the dictionary exports are unchanged.
+
+### Added
+
+- Plain JavaScript: card-view multi-select (a check box per card, Select all, selected count), the edit-session API (`getEditSession`, `isEditorDirty`), locale number editing with `numberFormat.restrictInput`, and `printLayout.repeatHeader`.
+- Plain JavaScript lookup editors as in React: code and name (`display`, `linkedColumns`), `matchMode`, `matchFold`, type-ahead, `openOnEdit`, `restrictInput`, `onPickerOpen`, `dropButton`, `listColumns`, `listResizable`, `lookup.multiple` with disabled reasons, and `createLookupBox`.
+- Plain JavaScript document-form editing as in React: `editing.onReady`, `commitOn: 'row'`, `SaveRejected`, `editKeys`, `rowClassName`, `appendOnTab`, `insertKey: 'below'`, `deleteKey`, `fillKeys`, `rangePaste`, `batchBar`, `history`, the grid's `onKeyDown` hook, the `renderEditor` helpers and the card options `onCardPress`, `renderCard`, `height`, `edit: 'popup'`.
+
+### Fixed
+
+- The popup edit form respected a key the `onKeyDown` hook had already handled in neither renderer; a React `renderEditor` that committed on its own Enter or Tab moved focus twice.
+- Accent folding in quick search kept working only on pages served with a UTF-8 charset; the bundles are now ASCII only.
+
+## PivotGrid v1.11.25 — December 2, 2026
+
+`@kanunilabs/pivotgrid-core@1.11.25` · `@kanunilabs/pivotgrid@1.6.25` · `@kanunilabs/pivotgrid-react@1.8.25` · `@kanunilabs/pivotgrid-enterprise@1.7.25` · `@kanunilabs/pivotgrid-react-enterprise@1.8.25`
+
+_The plain JavaScript pivot now has what the React pivot has: the docked field list, touch chip taps, cell selection with its events, multi-cell selection (Enterprise) and the whole-state API._
+
+### Before you upgrade
+
+- The free plain JavaScript `createPivotGrid` now has `onSelectionChange` (option) and `grid.getSelectedCells()` for the selected rectangle, as React's `BasePivotGrid`. Nothing changes until you use them.
+- Plain JavaScript Enterprise: `advancedExport: false` now only locks the styled formats in the export menu. Multi-cell selection, `getRecordsForSelection`, columnar rows and code calls such as `controller.exportData('excel-pivot')` keep working; before, the option switched the Enterprise edition off and `getRecordsForSelection` threw. React's `EnterprisePivotGrid` always enables `advancedExport`.
+- The plain JavaScript bundles are smaller: the non-English dictionaries are stored packed and decoded once on first use; texts are unchanged.
+
+### Added
+
+- Plain JavaScript: `fieldChooserMode: 'panel'` (the field list docked beside the pivot), `touchChipTap` with the long-press chip menu, `onSelectionChange` and `getSelectedCells()`, `grid.getPersistedState` / `applyPersistedState`, and `splitPersistedState` / `mergePersistedState` exports.
+- Plain JavaScript Enterprise: several selected cells (Shift, Ctrl/Cmd, long press, Ctrl+Space), `getRecordsForSelection` and `getSelectionRowSource`.
+
+## DataGrid v1.10.25 — December 1, 2026
+
+`@kanunilabs/datagrid-core@1.10.25` · `@kanunilabs/datagrid@1.9.25` · `@kanunilabs/datagrid-react@1.8.25` · `@kanunilabs/datagrid-enterprise@1.10.25` · `@kanunilabs/datagrid-react-enterprise@1.9.25`
+
+_The Excel export paints only the table's own header cells; empty cells right of the table are no longer filled._
+
+### Before you upgrade
+
+- The header row's fill, font and border are now set on the table's header cells only, not on the whole row, so the cells after the last column stay plain. The header cells look as before. Group, band and total rows follow the same rule.
+
+### Fixed
+
+- The Excel export's header fill ran across the whole row, past the table's last column.
+
+## PivotGrid v1.11.24 — December 1, 2026
+
+`@kanunilabs/pivotgrid-core@1.11.24` · `@kanunilabs/pivotgrid@1.6.24` · `@kanunilabs/pivotgrid-react@1.8.24` · `@kanunilabs/pivotgrid-enterprise@1.7.24` · `@kanunilabs/pivotgrid-react-enterprise@1.8.24`
+
+_The list export writes its columns in the order the pivot shows its fields, and Excel headers no longer paint past the table._
+
+### Before you upgrade
+
+- `exportData('excel-list')` and the list CSV now write the row-area fields, then the column-area fields, then the data-area fields, each in the order the pivot shows them; before, the columns followed the field definitions, so a field added to an area later landed at the end. The set of columns is unchanged, and a pivot whose areas are already in definition order writes the same file. Filter-area fields (with `includeHiddenFields`) come last. `subtotalRow` follows the new order.
+- The header fill of the list, summary-table and drill-down Excel files is set on the table's header cells only, not on the whole row.
+
+### Changed
+
+- List export columns follow the on-screen field order: row area, column area, data area.
+
+### Fixed
+
+- The header fill of the list, summary-table and drill-down Excel files ran past the table's last column.
+
+## DataGrid v1.10.24 — November 30, 2026
+
+`@kanunilabs/datagrid-core@1.10.24` · `@kanunilabs/datagrid@1.9.24` · `@kanunilabs/datagrid-react@1.8.24` · `@kanunilabs/datagrid-enterprise@1.10.24` · `@kanunilabs/datagrid-react-enterprise@1.9.24`
+
+_`subtotalRow: 'above-header'` writes a row of `SUBTOTAL` totals right above the Excel header, so the totals follow the autofilter._
+
+### Before you upgrade
+
+- `subtotalRow` is new and does nothing unless set; without it every file is unchanged.
+- With `subtotalRow`, a sheet split by `maxRowsPerSheet` holds at least 3 rows, and group sum/average/min/max cells become `SUBTOTAL` formulas so the top total does not count them twice. Number columns that hold codes or sequence numbers should get `excelSubtotal: false`.
+
+### Added
+
+- `subtotalRow: 'above-header'` for `exportToExcel`, including the streamed file (`stream: true`): a bold row after the `headerBlock` rows and right before the header, with `=SUBTOTAL(9, range)` over each visible number column in its real file position (Excel shows the function in its own language). Rows hidden by the autofilter drop out of the total. The regular file also stores the computed result; the streamed file asks Excel to recalculate on open. Every sheet of a split file gets its own totals row. The frozen pane and the autofilter stay on the header row. `excelSubtotal: false` on a column leaves it out.
+
+## PivotGrid v1.11.23 — November 30, 2026
+
+`@kanunilabs/pivotgrid-core@1.11.23` · `@kanunilabs/pivotgrid@1.6.23` · `@kanunilabs/pivotgrid-react@1.8.23` · `@kanunilabs/pivotgrid-enterprise@1.7.23` · `@kanunilabs/pivotgrid-react-enterprise@1.8.23`
+
+_The list export (`excel-list`) takes `subtotalRow: 'above-header'`: a row of `SUBTOTAL` totals right above the header._
+
+### Before you upgrade
+
+- `subtotalRow` is new and does nothing unless set; `excel-pivot` ignores it.
+
+### Added
+
+- `subtotalRow: 'above-header'` for `exportData('excel-list')`, including the streamed file for large data: a bold row of `=SUBTOTAL(9, range)` totals above the header, over each number column whose cells hold numbers, following the autofilter. `excelSubtotal: false` on a field leaves it out. `excel-pivot` is unchanged.
+
 ## DataGrid v1.10.23 — November 30, 2026
 
 `@kanunilabs/datagrid-core@1.10.23` · `@kanunilabs/datagrid@1.9.23` · `@kanunilabs/datagrid-react@1.8.23` · `@kanunilabs/datagrid-enterprise@1.10.23` · `@kanunilabs/datagrid-react-enterprise@1.9.23`
