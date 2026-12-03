@@ -10,6 +10,26 @@ PivotGrid and DataGrid are versioned independently, so entries name the
 component they belong to. Entries before August 2026 predate DataGrid and are
 PivotGrid releases.
 
+## DataGrid v1.10.28 — December 4, 2026
+
+`@kanunilabs/datagrid@1.9.28` · `@kanunilabs/datagrid-react@1.8.28` · `@kanunilabs/datagrid-enterprise@1.10.28` · `@kanunilabs/datagrid-react-enterprise@1.9.28`
+
+_The npm pages show the DataGrid tour video and short clips. No code changes._
+
+### Changed
+
+- The package READMEs on npm open with the DataGrid tour (a poster that plays the video on YouTube) and four short clips: grouping, nested groups with totals, charting selected cells and editing lines with live totals. The code is the same as 1.10.27; the Enterprise packages are republished only so their exact dependency pins point at the new Community versions.
+
+## PivotGrid v1.11.27 — December 4, 2026
+
+`@kanunilabs/pivotgrid@1.6.27` · `@kanunilabs/pivotgrid-react@1.8.27` · `@kanunilabs/pivotgrid-enterprise@1.7.27` · `@kanunilabs/pivotgrid-react-enterprise@1.8.27`
+
+_The npm pages show the PivotGrid tour video and short clips. No code changes._
+
+### Changed
+
+- The package READMEs on npm open with the PivotGrid tour (a poster that plays the video on YouTube) and four short clips: dragging a field, grouping dates, filtering by value and reading the totals of selected cells. The code is the same as 1.11.26; the Enterprise packages are republished only so their exact dependency pins point at the new Community versions.
+
 ## DataGrid v1.10.27 — December 3, 2026
 
 `@kanunilabs/datagrid-core@1.10.27` · `@kanunilabs/datagrid@1.9.27` · `@kanunilabs/datagrid-react@1.8.27` · `@kanunilabs/datagrid-enterprise@1.10.27` · `@kanunilabs/datagrid-react-enterprise@1.9.27`
