@@ -10,6 +10,47 @@ PivotGrid and DataGrid are versioned independently, so entries name the
 component they belong to. Entries before August 2026 predate DataGrid and are
 PivotGrid releases.
 
+## DataGrid v1.10.27 — December 3, 2026
+
+`@kanunilabs/datagrid-core@1.10.27` · `@kanunilabs/datagrid@1.9.27` · `@kanunilabs/datagrid-react@1.8.27` · `@kanunilabs/datagrid-enterprise@1.10.27` · `@kanunilabs/datagrid-react-enterprise@1.9.27`
+
+_Tree data opens and closes with the mouse in every Enterprise grid, the chart panel fits a box outside the grid, and exports leave sparkline columns out._
+
+### Before you upgrade
+
+- A file exported without `columnIds` (the Export buttons, `buildExportModel()`, `exportToCsv()`, `exportToExcel()`, `exportToPdf()`) now has one column fewer for every column with `sparkline`. If you relied on the numbers, add the column id to `columnIds`. Copying cells to the clipboard is unchanged.
+- If your page worked around the chart-in-a-container bug (a fixed `height` on the box plus a negative bottom margin to pull the content back up), remove it: the box can be left without a height, or given one the chart will fill. In a fixed-height box the divider under the chart no longer changes the height, because the box sets it.
+
+### Fixed
+
+- Tree data: the arrow now opens and closes a branch with the mouse in the Enterprise grids, React and plain JavaScript. When the arrow's cell was the range anchor, or held an unsaved edit, the grid drew the cell without its arrow and indent, so the click had nothing to land on and only the keyboard worked. In React a press on the arrow also no longer selects the row or moves the range anchor, as in the plain JavaScript grid.
+- Chart panel in an external container (`charting.container`): the chart was drawn 0 px tall in a box with no height of its own, and left an empty band under the panel in a box of fixed height. With no grid in the box the panel now keeps the chart's own height (`charting.height`, 280 by default) in a box that grows with its content, and fills a box of fixed height. A docked chart with the grid under it is unchanged.
+- Export: the Export buttons and the export calls without `columnIds` no longer write a sparkline column as a text list of numbers ("5,2,9"). A grid made only of sparkline columns keeps them, rather than exporting no columns.
+
+## PivotGrid v1.11.26 — December 3, 2026
+
+`@kanunilabs/pivotgrid-core@1.11.26` · `@kanunilabs/pivotgrid@1.6.26` · `@kanunilabs/pivotgrid-react@1.8.26` · `@kanunilabs/pivotgrid-enterprise@1.7.26` · `@kanunilabs/pivotgrid-react-enterprise@1.8.26`
+
+_The pivot now fits narrow screens: the Values chips and the footer stay inside the visible width and the footer menus no longer run off the screen._
+
+### Before you upgrade
+
+- `areaChipOverflow: 'fit'` now keeps every Values chip inside the visible width on a narrow screen (React and plain JavaScript). Before, with row headers wider than the screen (a phone with several row fields, `rowHeaderOverflow: 'unpin'`), the last chips lay past the right edge, out of sight and reach. Desktop widths are unchanged.
+- `areaChipOverflow: 'shrink'`, `'scroll'` and the default `'wrap'` now keep the Values zone inside the visible width too (React and plain JavaScript): with row headers wider than the screen the chips wrap, scroll or narrow instead of lying past the right edge. Row headers narrower than the screen are not touched. In React with pinned row headers, `'fit'` read the right pane's width as the visible width; it now reads the whole grid.
+- The footer's Export and Views menus (React and plain JavaScript) now stay inside the visible width on a phone: they used to open from their button's left edge, 256 px wide, and run past the right edge of the screen. They are moved in, and narrowed if the screen is narrower than the menu; a menu that fits is not touched.
+- The footer bar wraps onto a second line when its buttons do not fit (React and plain JavaScript); at 320 px the last button, Export, was off screen. Touch targets stay 44 px; on wide screens nothing changes.
+- Plain JavaScript PivotGrid: on a 320 px touch screen the page no longer scrolls sideways. With `rowHeaderOverflow: 'scroll'`, React still lets the Values zone scroll with the row-header pane instead of cutting it to the screen width.
+- The value part of the condition filter dialog (React and plain JavaScript) is now titled "Values · Grand Total". The condition has always tested the member's whole row total, never a single cell; the title and the filtering guide now say so. The filtering itself did not change.
+- Enterprise prefilter builder: in React, "Add condition" is now a labelled button next to "Add group" instead of a bare plus icon, and the Close button, title and field, operator and value controls (also in the plain JavaScript builder) have names in the grid's language. The remove buttons and the AND/OR switch have accessible names, and the remove button shows when it has keyboard focus.
+- New export `prefilterText(locale, key)` in `@kanunilabs/pivotgrid-core`: the twelve-language captions of the Enterprise prefilter builders (moved from `@kanunilabs/pivotgrid-enterprise`, which now reads them from there).
+
+### Fixed
+
+- On narrow screens the Values chips could lie past the right edge of the pivot and the footer's last button, Export, could be off screen; both now stay inside the visible width.
+- The footer's Export and Views menus could open partly outside the screen on a phone, so Excel, PDF and CSV could not be chosen.
+- Plain JavaScript PivotGrid scrolled the page sideways on a 320 px touch screen.
+- The Enterprise prefilter builder's packaged button styles were beaten by the button reset and now apply.
+
 ## DataGrid v1.10.26 — December 2, 2026
 
 `@kanunilabs/datagrid-core@1.10.26` · `@kanunilabs/datagrid@1.9.26` · `@kanunilabs/datagrid-react@1.8.26` · `@kanunilabs/datagrid-enterprise@1.10.26` · `@kanunilabs/datagrid-react-enterprise@1.9.26`
