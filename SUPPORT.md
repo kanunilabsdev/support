@@ -11,6 +11,8 @@ your account: licence keys, seats, allowed domains, invoices, registry
 credentials, and support tickets that need to reference them. Tickets opened
 here are private and can be attached to a licence, so your whole team sees them.
 
+**MCP server** (`@kanunilabs/mcp`) — problems with it are public issues too; [MCP.md](MCP.md#reporting-a-problem) lists what to include.
+
 **Contact form** — <https://www.kanunilabs.com/contact> — pre-sales questions,
 or anything that does not fit the two above.
 

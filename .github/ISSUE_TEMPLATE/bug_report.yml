@@ -21,6 +21,7 @@ body:
         - DataGrid
         - PivotGrid
         - Both / not sure
+        - MCP server (@kanunilabs/mcp)
     validations:
       required: true
 
