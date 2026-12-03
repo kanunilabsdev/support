@@ -12,15 +12,13 @@ npm i @kanunilabs/pivotgrid           # pivot table, plain JavaScript
 npm i @kanunilabs/datagrid            # data grid, plain JavaScript
 ```
 
-<!-- YOUTUBE: replace link (PivotGrid tour, first picture) -->
-<!-- YOUTUBE: replace link (DataGrid tour, second picture) -->
 <p align="center">
-  <a href="https://www.kanunilabs.com/demos/shipment-price-summary"><img src="media/pivotgrid-poster.webp" width="49%" alt="PivotGrid tour: a pivot table over one million shipment rows with a value filter open. Click to open the live demo." /></a>
-  <a href="https://www.kanunilabs.com/demos/shipment-lines"><img src="media/datagrid-poster.webp" width="49%" alt="DataGrid tour: a shipment lines screen with grouping and totals. Click to open the live demo." /></a>
+  <a href="https://youtu.be/eRBs3q8dJAM"><img src="media/pivotgrid-poster.webp" width="49%" alt="PivotGrid tour: a pivot table over one million shipment rows with a value filter open. Click to watch the video on YouTube." /></a>
+  <a href="https://youtu.be/z9o881bj7MQ"><img src="media/datagrid-poster.webp" width="49%" alt="DataGrid tour: a shipment lines screen with grouping and totals. Click to watch the video on YouTube." /></a>
 </p>
 
 <p align="center">
-  <sub>Click a picture to open the live demo of that screen. No signup, no install.</sub>
+  <sub>Click a picture to watch the tour on YouTube (<a href="https://youtu.be/eRBs3q8dJAM">PivotGrid</a>, 5:35 · <a href="https://youtu.be/z9o881bj7MQ">DataGrid</a>, 3:34). Then try the same screens yourself: <a href="https://www.kanunilabs.com/demos/shipment-price-summary">PivotGrid</a> · <a href="https://www.kanunilabs.com/demos/shipment-lines">DataGrid</a>, no signup, no install.</sub>
 </p>
 
 - **Docs** — <https://www.kanunilabs.com/docs>
