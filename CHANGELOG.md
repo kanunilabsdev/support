@@ -10,6 +10,183 @@ PivotGrid and DataGrid are versioned independently, so entries name the
 component they belong to. Entries before August 2026 predate DataGrid and are
 PivotGrid releases.
 
+## PivotGrid v1.11.36 — December 16, 2026
+
+`@kanunilabs/pivotgrid-core@1.11.35` · `@kanunilabs/pivotgrid@1.6.36` · `@kanunilabs/pivotgrid-react@1.8.36` · `@kanunilabs/pivotgrid-enterprise@1.7.36` · `@kanunilabs/pivotgrid-react-enterprise@1.8.36`
+
+_New chart windows open beside each other, a narrow chart folds its toolbar into a "…" menu, and the legend follows the pivot's value order._
+
+### Before you upgrade
+
+- Chart windows (Enterprise): the first window now opens at the top left, below the docked chart's toolbar, instead of centred; later ones open where they cover no open window (and not the grid's own chart while it floats), smaller and side by side when room runs out. Plain JavaScript: a window restored from a saved state without a rectangle is placed the same way instead of centred.
+- React chart legend: entries follow the pivot's value order (they were sorted by name), the pie and donut too.
+
+### Added
+
+- Chart panel and windows (Enterprise, React and plain JavaScript): below 600 px wide the toolbar keeps the chart type and Close and gathers every other action in one "…" menu (keyboard: Enter, arrows, Escape), and the series, category and data choices fold behind a "Choices" button, so the chart keeps most of a small window.
+
+### Fixed
+
+- New chart windows no longer open on top of each other: each takes a free spot at its normal size, or a smaller tiled one (not under 360 × 260) when the grid is full.
+- React chart legend: in the pivot's value order instead of alphabetical.
+
+## PivotGrid v1.11.35 — December 15, 2026
+
+`@kanunilabs/pivotgrid-core@1.11.34` · `@kanunilabs/pivotgrid@1.6.35` · `@kanunilabs/pivotgrid-react@1.8.35` · `@kanunilabs/pivotgrid-enterprise@1.7.35` · `@kanunilabs/pivotgrid-react-enterprise@1.8.35`
+
+_The React chart panel opens more charts of the same pivot in windows of their own, as the plain JavaScript one does._
+
+### Before you upgrade
+
+- Plain JavaScript: a format change made in an extra chart window no longer calls `onChartFormatChange` (it is the grid's own chart's); the window reports it through `chartChanged` with its `chartId`. New windows open a step beside the last one opened instead of on top of each other, and the rectangle saved is the one drawn.
+
+### Added
+
+- React chart panel (Enterprise): **New window** opens a copy of the chart in a floating window titled "Chart 2", "Chart 3" and so on. Each window chooses its own series, category, split, data, type, Format and categories and has its own Unlink; linked windows follow the pivot, also while the grid's own chart is closed. Open windows, with their positions and choices, are saved with the grid's state and in a report, in the same shape as the plain JavaScript grid's, so either renderer restores the other's. From code: `openChartWindow(seed?)` and `getChartWindows()` on the ref.
+
+### Fixed
+
+- Chart windows (both renderers): focus moves into a window opened with its New window button and returns to that button when it closes (a window opened from code leaves focus alone); a closed window no longer keeps its last state or the pivot's result.
+
+## PivotGrid v1.11.34 — December 15, 2026
+
+`@kanunilabs/pivotgrid-core@1.11.33` · `@kanunilabs/pivotgrid@1.6.34` · `@kanunilabs/pivotgrid-react@1.8.34` · `@kanunilabs/pivotgrid-enterprise@1.7.34` · `@kanunilabs/pivotgrid-react-enterprise@1.8.34`
+
+_The chart panel chooses its series, category, data and categories and adds a second axis; the area strips stay put on an unpinned table; the field list can float without a backdrop; "Clear filter area" can be a one-off command._
+
+### Before you upgrade
+
+- React, `rowHeaderOverflow: 'unpin'` (or row headers unpinned on their own): scrolling sideways now keeps the Values and Columns strips in place; only the row headers, the column headers and the data move. Plain JavaScript already did this.
+- Chart panel (Enterprise): a series whose largest value is 25 times or more smaller than the largest series' is drawn on a second value axis on the right, with "(right axis)" after its legend name, when the series sit side by side. Series follow the pivot's column order. A pivot with no row field charts one grand-total category in React too. An app's own `transformer`, `inverted: true` or `hideTotals: false` keep the chart as before.
+
+### Added
+
+- Chart panel (Enterprise, React and plain JavaScript): choose which data fields are series ("Add series", each removable), the category (any row or column field, so its level; deeper levels are computed with the grid's filters and sort, the grid stays as it is), how the other axis splits the series (a field, or the total only) and the data (the whole pivot or the selected cells). The values are the pivot's own cells. Format → Categories sets the order, the most categories, which ones stay past it (the first, the last or the largest) and "Other", offered only for values that add up (sum or count, no custom or calculated summary, no percentage). Type buttons, "Switch categories and series" and "Unlink" in both renderers; an unlinked chart keeps its data and its category, split and data choices wait until it is linked again. All of it is saved with the chart's state; `chartDefaults` sets the choices a chart opens with.
+- `fieldChooserMode: 'window'`: the movable field list window without a backdrop. A click outside does not close it, only its close button; fields drag from it onto the filter, Values and Columns strips and the row headers, and back. On a narrow screen it is the full-screen list, as the other modes.
+- View options menu: `viewOptionsMenu: { clearFilterArea: 'action' }` lists "Clear filter area" as a command: each press moves the fields in the filter area to the field list once (their filters keep filtering) and remembers nothing, so a field added afterwards stays and is saved. `controller.clearFilterArea()` does the same from code.
+
+## PivotGrid v1.11.33 — December 14, 2026
+
+`@kanunilabs/pivotgrid-core@1.11.32` · `@kanunilabs/pivotgrid@1.6.33` · `@kanunilabs/pivotgrid-react@1.8.33` · `@kanunilabs/pivotgrid-enterprise@1.7.33` · `@kanunilabs/pivotgrid-react-enterprise@1.8.33`
+
+_A fitting Values zone can keep to its own width, and the View options menu can offer "Cleared filter area" and "Field list"._
+
+### Added
+
+- `areaChipOverflow: { data: 'fit', borrowColumnRoom: false }`: the Values zone stays as wide as the row headers and its chips shrink alike inside it, however many there are, instead of taking the Columns zone's free room. Without it nothing changes.
+- View options menu (right-click a data cell): `viewOptionsMenu: { clearFilterArea: true }` adds "Cleared filter area", a tick that moves every field of the filter area to the field list and back, the strip kept and empty, and `viewOptionsMenu: { fieldList: true }` adds "Field list", which opens it. Both are off by default. The fields keep their selected filter values while they are in the list. The tick is `layout.filterAreaCleared`, saved with the state and in a report; `setFilterAreaCleared(true | false)` does the same from code.
+
+## DataGrid v1.10.29 — December 14, 2026
+
+`@kanunilabs/datagrid-core@1.10.28` · `@kanunilabs/datagrid@1.9.29` · `@kanunilabs/datagrid-react@1.8.29` · `@kanunilabs/datagrid-enterprise@1.10.29` · `@kanunilabs/datagrid-react-enterprise@1.9.29`
+
+_The chart panel keeps the order of its categories past the limit, and its Format editor sets the order, the limit and "Other"._
+
+### Before you upgrade
+
+- On a grid sorted by the chart's category column, the chart panel now shows the categories in the table's order and keeps the first ones past the limit, instead of the largest. Another order is one choice in Format → Categories, or `categoryOrder` / `categoryLimit` in `charting.defaultSpec`.
+
+### Added
+
+- Chart panel Format editor, Categories: the order (table order, by category, by value), the most categories (30 by default), which ones stay past it (the largest, the first or the last, such as the latest periods) and whether the rest are gathered in "Other". Saved with the chart's state as `categories`.
+- `ChartSpec.categoryLimit`: `'top'` (default), `'first'` or `'last'` in the display order. `charting.defaultSpec` also takes `maxCategories` and `categoryLimit`.
+
+### Fixed
+
+- Chart over more categories than its limit, with a category order other than by value: the ones kept were still the largest, so periods such as "2026-03" skipped months and the axis jumped.
+- A chart with a `first` or `last` series computed off the main thread read the rows in their loaded order, not in the grid's sort, unlike the same chart on the main thread.
+
+## PivotGrid v1.11.32 — December 11, 2026
+
+`@kanunilabs/pivotgrid-core@1.11.31` · `@kanunilabs/pivotgrid@1.6.32` · `@kanunilabs/pivotgrid-react@1.8.32` · `@kanunilabs/pivotgrid-enterprise@1.7.32` · `@kanunilabs/pivotgrid-react-enterprise@1.8.32`
+
+_Clicking a cell whose member contains "|" finds its rows, and Excel pivot exports follow a date field's format._
+
+### Before you upgrade
+
+- Date headings in an exported file (`excel-pivot`, .xls, PDF, the CSV of the pivot, print) now follow the field's `format`, as on screen. In `excel-pivot` they are real Excel dates when the format is digits only, so a program that reads the file gets a date in those cells, not text.
+
+### Fixed
+
+- A member value with a `|` in it ("A|B::C"): `getSelectionRowSource()` threw a TypeError when its cell was selected, or found no rows with several fields on the axis. Cell clicks and the chart's categories read such a member as two. All of them now read the whole member.
+- `excel-pivot` ignored the `format` of a date field: the screen said 31.03.2026 and the file said "31 Mart 2026". Headings and row labels now match the screen, as real Excel dates when the format is digits only. A format with a month or weekday name stays text, because Excel would write the name in its own language.
+
+## PivotGrid v1.11.31 — December 10, 2026
+
+`@kanunilabs/pivotgrid-core@1.11.30` · `@kanunilabs/pivotgrid@1.6.31` · `@kanunilabs/pivotgrid-react@1.8.31` · `@kanunilabs/pivotgrid-enterprise@1.7.31` · `@kanunilabs/pivotgrid-react-enterprise@1.8.31`
+
+_EnterprisePivotGrid in React gets a ready chart panel, opened from the footer or from the ref._
+
+### Before you upgrade
+
+- `EnterprisePivotGrid` (React) now has a chart panel, and the footer shows its chart button. An app that wired its own chart with `onToggleChart` or `onChartSync` keeps it and gets no panel unless it passes `charts`; `charts={false}` turns the panel off. The panel's state is saved with the grid's as `parts.chart`.
+
+### Added
+
+- Chart panel in `EnterprisePivotGrid` (React): a type picker, series layout (side by side, stacked, 100%), a Format editor (title, axis titles, legend, data labels, colours, value scale), legend clicks that hide a series, PNG and SVG download, a window that floats over the pivot, and full screen, always on a phone. It says when it shows only part of the pivot, follows `locale` and the theme, and is saved and restored as `parts.chart`, in the plain JavaScript panel's shape.
+- The ref opens it for an app with its own toolbar: `openChart`, `closeChart`, `toggleChart`, `isChartOpen`, `getChartState`, `setChartState`, `getChartImageDataUrl` and `downloadChart`. Props: `charts`, `chartType`, `chartStacking`, `chartFormat`, `onChartFormatChange`, `chartFloating`, `chartHeight` and `chartColors`.
+- `chartPanelText(locale, key)` in `@kanunilabs/pivotgrid-core`: the chart panels' captions in twelve languages (moved from `@kanunilabs/pivotgrid-enterprise`, which now reads them from there).
+
+## PivotGrid v1.11.30 — December 9, 2026
+
+`@kanunilabs/pivotgrid-core@1.11.29` · `@kanunilabs/pivotgrid@1.6.30` · `@kanunilabs/pivotgrid-react@1.8.30` · `@kanunilabs/pivotgrid-enterprise@1.7.30` · `@kanunilabs/pivotgrid-react-enterprise@1.8.30`
+
+_The Excel list and CSV leave helper fields out and fill summary formula columns row by row._
+
+### Before you upgrade
+
+- The Excel list (`excel-list`) and the CSV no longer write `helper` data fields, with `includeHiddenFields` too. They had a column, and a total in the totals row. If you read that column from the file, add a visible field for it.
+- In the Excel list and the CSV a summary formula (`calculateSummaryExpression`, or a user formula of the summary level) now has a value on every row: the formula runs on the row as if the row were a group of its own. The column used to be empty. It gets no total in the totals row (`subtotalRow`), because adding up its rows does not give the pivot's total.
+
+### Fixed
+
+- Excel list and CSV: a `helper` field is never a column, as its documentation says. The list wrote it under its caption, with a total.
+- Excel list and CSV: a summary formula's column is filled. Each row computes it from its own values: sum, average, min and max read the row's value, a count reads 1. A row where the formula has no number, such as a division by zero, is an empty cell.
+
+## PivotGrid v1.11.29 — December 8, 2026
+
+`@kanunilabs/pivotgrid-core@1.11.28` · `@kanunilabs/pivotgrid@1.6.29` · `@kanunilabs/pivotgrid-react@1.8.29` · `@kanunilabs/pivotgrid-enterprise@1.7.29` · `@kanunilabs/pivotgrid-react-enterprise@1.8.29`
+
+_The Enterprise calculated field window can be resized, has a field search, and no longer lets a row formula count a summary measure as 0._
+
+### Before you upgrade
+
+- The calculated field window (Enterprise, React and plain JavaScript) no longer saves a row-level formula that uses a field with only a summary formula. Such a field has no value per row and counted as 0 without an error. Formulas saved earlier keep computing as before; the window gives the reason when one is opened for editing. `buildCalculatedField` in `@kanunilabs/pivotgrid-enterprise` returns the new error `'calcSummaryInRow'` for it.
+- The window keeps its last size in the browser's `localStorage`, under `kanunilabs-pivot-calc-designer-size`.
+
+### Added
+
+- Calculated field window (Enterprise, React and plain JavaScript): drag any edge or corner to resize it. The field list and the formula box grow with it, it stays on the screen, and the last size is kept. On a phone it is a centred window as before.
+- Calculated field window: a search box over the field list. It looks inside the name, ignores case and accents (Turkish İ/i and I/ı too) and stays in place while the list scrolls. Escape clears a filled search box before it closes the window.
+- `rowFormulaUnreadable(formula, fields)` in `@kanunilabs/pivotgrid-core` returns the fields a row-level formula uses that have no value per row, for apps that take formulas in their own form.
+
+### Fixed
+
+- Calculated field window: at the row level, fields with only a summary formula are shown disabled. A formula that names one, typed by hand or left over after switching the level, is refused and the window names the field. It used to count as 0.
+- Calculated field window in React: Cancel and Save are drawn as buttons. They looked like plain text.
+
+## PivotGrid v1.11.28 — December 5, 2026
+
+`@kanunilabs/pivotgrid-core@1.11.27` · `@kanunilabs/pivotgrid@1.6.28` · `@kanunilabs/pivotgrid-react@1.8.28` · `@kanunilabs/pivotgrid-enterprise@1.7.28` · `@kanunilabs/pivotgrid-react-enterprise@1.8.28`
+
+_A row formula can use another row calculation, the Excel list and CSV carry the calculated columns, and the large Excel list totals formatted numbers._
+
+### Before you upgrade
+
+- The Excel list (`excel-list`) and CSV exports now write the value of every row calculation (`isCalculated` with a `calculateExpression`, the app's or a row formula the user added). These columns used to be empty. A summary formula (`formulaType: 'summary'`) has no value per row and stays empty.
+- With `subtotalRow: 'above-header'`, the large-file `.xls` list (over 100,000 rows) now writes a number field that has a `format` as a number under its Excel number format, so the totals row adds it. It used to write the formatted text, with no total. Without `subtotalRow` that file is unchanged.
+- A row-level formula that names another row calculation (`[Net] + [Gross]`, where Gross is calculated) now computes that field on the same row. It used to read it as 0. If you compile formulas yourself with `compileSafeFormula`, pass the maps from the new `formulaFieldMap(fields, 'row')` to get the same result.
+
+### Added
+
+- `formulaFieldMap(fields, level, selfId?)` in `@kanunilabs/pivotgrid-core` returns the field map and the resolvers `compileSafeFormula` takes, so a row formula can read other row calculations. A formula that reaches itself through others reads that field as 0 instead of looping.
+
+### Fixed
+
+- A row formula added in the calculated field designer (React and plain JavaScript) can use another row calculation, and a saved state that brings such a formula back computes it the same way. The other field used to count as 0, so the result was wrong without any error.
+- Excel list and CSV export: row calculations are written on every row and a number one gets its total in the totals row. The columns used to be empty.
+- Large Excel list (`.xls`, over 100,000 rows) with a totals row: a number field with a currency or decimal format is written as a number and added up, as in the `.xlsx`. A format that has no Excel equivalent (a `notation` such as `'compact'`, no fraction digits given, or a function) is still written as text, with no total.
+
 ## DataGrid v1.10.28 — December 4, 2026
 
 `@kanunilabs/datagrid@1.9.28` · `@kanunilabs/datagrid-react@1.8.28` · `@kanunilabs/datagrid-enterprise@1.10.28` · `@kanunilabs/datagrid-react-enterprise@1.9.28`
