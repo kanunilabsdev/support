@@ -10,6 +10,116 @@ PivotGrid and DataGrid are versioned independently, so entries name the
 component they belong to. Entries before August 2026 predate DataGrid and are
 PivotGrid releases.
 
+## DataGrid v1.10.31 — December 20, 2026
+
+`@kanunilabs/datagrid-react@1.8.31` · `@kanunilabs/datagrid-react-enterprise@1.9.31`
+
+_The multi-select lookup list scrolls freely instead of jumping back to the highlighted item._
+
+### Fixed
+
+- In the React grid, scrolling the checkbox list of a multi-select lookup (`lookup.multiple`) no longer snaps it back to the highlighted item. Depending on the browser and where the pointer rested, the wheel did nothing, moved one row a step, or jittered, and a scroll position set by script returned to the top. The list now follows the highlight only when the keyboard moves it, and once when it opens.
+
+## PivotGrid v1.11.41 — December 20, 2026
+
+`@kanunilabs/pivotgrid@1.6.40` · `@kanunilabs/pivotgrid-react@1.8.41` · `@kanunilabs/pivotgrid-enterprise@1.7.40` · `@kanunilabs/pivotgrid-react-enterprise@1.8.41`
+
+_A filtered field chip shows its filtered state in red on touch in every area, and its title can take a colour of its own through `--pivot-chip-filtered-text`._
+
+### Added
+
+- `--pivot-chip-filtered-text`: the title colour of a filtered field chip, in every area and in the field list, for a mouse and on touch. Unset, the title keeps its colour; set it to `var(--pivot-danger)` to show filtered fields by their title.
+
+### Fixed
+
+- On touch, the "…" button of a filtered field chip outside the row-header corner (filter area, Columns, Values, the field list) was drawn grey instead of in the danger colour.
+
+## PivotGrid v1.11.40 — December 19, 2026
+
+`@kanunilabs/pivotgrid-core@1.11.38` · `@kanunilabs/pivotgrid@1.6.39` · `@kanunilabs/pivotgrid-react@1.8.40` · `@kanunilabs/pivotgrid-enterprise@1.7.39` · `@kanunilabs/pivotgrid-react-enterprise@1.8.40`
+
+_On touch, row-header widths are set from the corner: the row-header cells no longer carry a resize grip, so a finger scrolling from a row header's edge scrolls, and every row-header column has a grip in the corner._
+
+### Before you upgrade
+
+- On touch, the row-header cells no longer have a resize grip; set `layout.rowHeaderTouchGrips: true` to bring them back. A mouse is not affected.
+
+### Changed
+
+- On touch, the row-header cells no longer carry a column resize grip, so a finger that starts a vertical scroll at a row header's edge scrolls the rows instead of resizing the column. Row-header widths are set from the grips in the corner. A mouse is not affected.
+
+### Added
+
+- The corner now has a resize grip for every row-header column, including the column of the tree layout and the value-name column when values are shown in rows.
+- `layout.rowHeaderTouchGrips`: set it to `true` to keep the resize grips on the row-header cells on touch.
+
+## PivotGrid v1.11.39 — December 18, 2026
+
+`@kanunilabs/pivotgrid-core@1.11.37` · `@kanunilabs/pivotgrid@1.6.38` · `@kanunilabs/pivotgrid-react@1.8.39` · `@kanunilabs/pivotgrid-enterprise@1.7.38` · `@kanunilabs/pivotgrid-react-enterprise@1.8.39`
+
+_The view-options menu opens from the filter area, the footer bar, the empty parts of the Rows, Columns and Values areas and the corner, by long press and by right click; the touch grip on a corner field chip has a settable width._
+
+### Before you upgrade
+
+- A right click on the empty parts of the Rows, Columns and Values areas and of the corner now opens the view-options menu instead of the browser's own menu.
+
+### Added
+
+- On touch, a long press opens the view-options menu on the filter area, the footer bar, the empty parts of the Rows, Columns and Values areas and the corner, wherever a right click does. It opens once, at the finger; moving the finger cancels it, and the iOS callout does not appear.
+- The touch grip at the end of a row-field chip in a separate corner cell has a settable width: `--pivot-chip-grip-width` (44px by default). The mouse is unaffected.
+
+## PivotGrid v1.11.38 — December 17, 2026
+
+`@kanunilabs/pivotgrid-core@1.11.36` · `@kanunilabs/pivotgrid@1.6.37` · `@kanunilabs/pivotgrid-react@1.8.38` · `@kanunilabs/pivotgrid-enterprise@1.7.37` · `@kanunilabs/pivotgrid-react-enterprise@1.8.38`
+
+_Touch and iPad: field chips, the field list window, column and row-header edges, the filter popup and the cell menu all work by finger, and a pivot with thousands of columns scrolls faster._
+
+### Before you upgrade
+
+- The filter popup now has its own corner grip (finger and mouse) instead of the browser's native resize corner; the size it keeps is the same as before.
+- The field chooser window reopens at the size and place where it was left, and saves them with the grid state.
+- On touch, long-pressing a data, row-header or column-header cell opens the cell menu; the corner field chips are shorter and the packed corner header taller to leave room for the grip.
+- With the row headers unpinned and filling the width, the Columns zone keeps a reserve at the end of its row instead of being pushed out of the window: up to 160 px, at most 40% of the visible width.
+
+### Added
+
+- Long press on a field chip opens its menu next to that chip; the field chooser's chip captions stay visible on touch and wrap to two lines.
+- Long press on a data, row-header or column-header cell opens the cell menu on touch.
+- The filter popup has a corner grip of its own that a finger and the mouse can drag.
+- The field chooser window remembers its size and place and saves them with the grid state.
+- Column and row-header width grips work by finger, with a 44 px touch area; corner chips leave room for the grip on touch.
+
+### Changed
+
+- With thousands of columns, the columns outside the view are drawn as one spacer cell on each side, so the row fill after a scroll takes tens of milliseconds instead of seconds. Plain JavaScript cells also gain `aria-colindex`.
+- The packed locale dictionaries are written as shifted text, 8.6 KB smaller in the plain JavaScript bundle; the texts are the same.
+
+### Fixed
+
+- With unpinned row headers filling the width, the Columns zone could not be reached; it now keeps its reserve.
+- A finger dragging the field list window or its handles scrolled the page, and its lists passed the scroll on to the page; neither happens now.
+- Plain JavaScript: a finger tap on the header filter funnel did not open the filter popup.
+
+## DataGrid v1.10.30 — December 17, 2026
+
+`@kanunilabs/datagrid-core@1.10.29` · `@kanunilabs/datagrid@1.9.30` · `@kanunilabs/datagrid-react@1.8.30` · `@kanunilabs/datagrid-enterprise@1.10.30` · `@kanunilabs/datagrid-react-enterprise@1.9.30`
+
+_The packed locale dictionaries are smaller; the texts are unchanged._
+
+### Changed
+
+- The packed locale dictionaries are written as shifted text, which makes the bundles smaller. The texts and behaviour are the same.
+
+## PivotGrid v1.11.37 — December 16, 2026
+
+`@kanunilabs/pivotgrid-react@1.8.37` · `@kanunilabs/pivotgrid-react-enterprise@1.8.37`
+
+_With the React row headers unpinned, the Values and Columns zones follow the row headers' width again after a resize._
+
+### Fixed
+
+- React, `rowHeaderOverflow: 'unpin'`: dragging a row-header edge, fitting it with a double click or restoring a saved layout left the Values zone at its opening width (wider than the row headers and over the Columns zone, or too narrow to read its chips), and after a narrowing drag the Columns zone stayed where the row headers had ended. Both zones now follow the row headers' width.
+
 ## PivotGrid v1.11.36 — December 16, 2026
 
 `@kanunilabs/pivotgrid-core@1.11.35` · `@kanunilabs/pivotgrid@1.6.36` · `@kanunilabs/pivotgrid-react@1.8.36` · `@kanunilabs/pivotgrid-enterprise@1.7.36` · `@kanunilabs/pivotgrid-react-enterprise@1.8.36`
